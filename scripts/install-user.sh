@@ -31,5 +31,6 @@ install -m 0644 \
   "$UNIT_DIR/termzero-display-mirror.service"
 
 systemctl --user daemon-reload
-systemctl --user enable --now termzero-display-mirror.service
+systemctl --user enable termzero-display-mirror.service
+systemctl --user restart termzero-display-mirror.service
 systemctl --user --no-pager status termzero-display-mirror.service
