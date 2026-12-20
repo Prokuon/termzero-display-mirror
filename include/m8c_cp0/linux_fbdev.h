@@ -26,6 +26,8 @@ bool m8c_cp0_linux_fbdev_require_size(
     const m8c_cp0_linux_fbdev *framebuffer,
     unsigned width,
     unsigned height);
+bool m8c_cp0_linux_fbdev_wait_for_vsync(
+    const m8c_cp0_linux_fbdev *framebuffer);
 bool m8c_cp0_linux_fbdev_present_rect(
     void *context,
     m8c_cp0_rect rect,
@@ -37,4 +39,3 @@ void m8c_cp0_linux_fbdev_sink(
 void m8c_cp0_linux_fbdev_stop(m8c_cp0_linux_fbdev *framebuffer);
 
 #endif
-

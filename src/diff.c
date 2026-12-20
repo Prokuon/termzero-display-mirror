@@ -1,8 +1,8 @@
-#include "cardputer_display_mirror/diff.h"
+#include "termzero_display_mirror/diff.h"
 
 #include <string.h>
 
-bool cardputer_display_changed_rect(
+bool termzero_display_changed_rect(
     const uint16_t *current,
     const uint16_t *previous,
     unsigned width,

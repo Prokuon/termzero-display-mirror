@@ -69,6 +69,16 @@ bool m8c_cp0_linux_fbdev_require_size(
          framebuffer->variable.yres == height;
 }
 
+bool m8c_cp0_linux_fbdev_wait_for_vsync(
+    const m8c_cp0_linux_fbdev *framebuffer) {
+  if (framebuffer == NULL || !framebuffer->opened ||
+      framebuffer->fd < 0) {
+    return false;
+  }
+  uint32_t crtc = 0;
+  return ioctl(framebuffer->fd, FBIO_WAITFORVSYNC, &crtc) == 0;
+}
+
 static uint32_t rgb565_to_xrgb8888(uint16_t color) {
   const uint32_t r = (color >> 11) & 0x1Fu;
   const uint32_t g = (color >> 5) & 0x3Fu;
@@ -135,4 +145,3 @@ void m8c_cp0_linux_fbdev_stop(m8c_cp0_linux_fbdev *framebuffer) {
   framebuffer->fd = -1;
   framebuffer->opened = false;
 }
-

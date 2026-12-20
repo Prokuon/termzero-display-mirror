@@ -1,0 +1,12 @@
+[Unit]
+Description=TermZero display mirror for CardputerZero
+After=APPLaunch.service
+
+[Service]
+Type=simple
+ExecStart=%h/.local/lib/termzero-display-mirror/termzero-display-mirror --fps 60 --spi-hz 40000000 --full-frame-fps 10
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

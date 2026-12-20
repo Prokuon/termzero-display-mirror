@@ -1,5 +1,5 @@
-#ifndef CARDPUTER_DISPLAY_MIRROR_DIFF_H
-#define CARDPUTER_DISPLAY_MIRROR_DIFF_H
+#ifndef TERMZERO_DISPLAY_MIRROR_DIFF_H
+#define TERMZERO_DISPLAY_MIRROR_DIFF_H
 
 #include <stdbool.h>
 #include <stddef.h>
@@ -7,7 +7,7 @@
 
 #include "m8c_cp0/rect.h"
 
-bool cardputer_display_changed_rect(
+bool termzero_display_changed_rect(
     const uint16_t *current,
     const uint16_t *previous,
     unsigned width,

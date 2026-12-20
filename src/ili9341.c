@@ -199,7 +199,7 @@ bool m8c_cp0_ili9341_write_pixels(
     return false;
   }
 
-  uint8_t buffer[256];
+  uint8_t buffer[4096];
   size_t index = 0;
   while (index < pixel_count) {
     const size_t chunk_pixels =
@@ -229,9 +229,28 @@ bool m8c_cp0_ili9341_write_rect(
     return false;
   }
 
+  if (stride == rect.w) {
+    return m8c_cp0_ili9341_write_pixels(
+        display, pixels, (size_t)rect.w * rect.h);
+  }
+
+  uint8_t buffer[4096];
+  size_t used = 0;
   for (uint16_t y = 0; y < rect.h; ++y) {
-    if (!m8c_cp0_ili9341_write_pixels(
-            display, pixels + (size_t)y * stride, rect.w)) {
+    const uint16_t *row = pixels + (size_t)y * stride;
+    for (uint16_t x = 0; x < rect.w; ++x) {
+      if (used + 2 > sizeof(buffer)) {
+        if (!send_data(display, buffer, used)) {
+          return false;
+        }
+        used = 0;
+      }
+      buffer[used++] = (uint8_t)(row[x] >> 8);
+      buffer[used++] = (uint8_t)row[x];
+    }
+  }
+  if (used > 0) {
+    if (!send_data(display, buffer, used)) {
       return false;
     }
   }
@@ -335,4 +354,3 @@ size_t m8c_cp0_ili9341_mock_count_command(
   }
   return count;
 }
-
