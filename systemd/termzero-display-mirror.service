@@ -4,7 +4,7 @@ After=APPLaunch.service
 
 [Service]
 Type=simple
-ExecStart=%h/.local/lib/termzero-display-mirror/termzero-display-mirror --fps 60 --spi-hz 40000000 --full-frame-fps 10
+ExecStart=%h/.local/lib/termzero-display-mirror/termzero-display-mirror --fps 60 --spi-hz 40000000 --full-frame-fps 60
 Restart=always
 RestartSec=2
 
